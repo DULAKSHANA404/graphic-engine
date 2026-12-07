@@ -9,11 +9,13 @@ void Application::Run()
 
     
 
-    VertexShader.SetShaderData("Renderer/Data/Assets/Shaders/VertexShader.glsl");
+    VertexShader.SetShaderData("Assets/Shaders/VertexShader.glsl");
     VertexShader.CompileShader(program.programId);
     ShaderErrorCheck(VertexShader.m_id, "Vertexshader");
-    FragmentShader.SetShaderData("Renderer/Data/Assets/Shaders/FragmentShader.glsl");
+
+    FragmentShader.SetShaderData("Assets/Shaders/FragmentShader.glsl");
     FragmentShader.CompileShader(program.programId);
+    ShaderErrorCheck(FragmentShader.m_id, "fragmentshader");
 
     
     

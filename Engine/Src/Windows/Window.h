@@ -10,7 +10,6 @@ public:
     Window();
     ~Window(){};
     
-    void    WindowInit();
     bool IsWindowClose();
     void      OnUpdate();
 };

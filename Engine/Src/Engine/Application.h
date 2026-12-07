@@ -15,8 +15,8 @@ private:
     Engine::Program program;
     Engine::Shader VertexShader{ShaderType::vertexshader};
     Engine::Shader FragmentShader{ShaderType::fragmentshader};
-    //Buffer VBO{BufferType::vertex};
-    //Buffer EBO{BufferType::Index};
+    Buffer VBO{BufferType::vertex};
+    Buffer EBO{BufferType::Index};
 
 
 };
