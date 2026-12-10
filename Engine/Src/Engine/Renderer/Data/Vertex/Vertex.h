@@ -1,14 +1,16 @@
+#pragma once
+
 #include <vector>
 #include <glad/glad.h>
 
-std::vector<GLfloat> verticies = 
+inline std::vector<GLfloat> verticies = 
 {
     1.0f ,-1.0f , 0.0f,
     -1.0f , -1.0f ,0.0f,
     0.0f , 1.0f, 0.0f,
 };
 
-std::vector<GLshort> indicies =
+inline std::vector<GLuint> indicies =
 {
-    1,2,3,
+    0,1,2,
 };

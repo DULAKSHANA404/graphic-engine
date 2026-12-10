@@ -1,11 +1,11 @@
 #include "Application.h"
-#include <iostream>
+#include "Renderer/Data/Vertex/Vertex.h"
 
-void Application::Run()
+
+void Application::Start()
 {
-    
 
-    //-------------------shader init--------------------------------------------
+    //-------------------shader init-------------------------------------------------
 
     
 
@@ -17,12 +17,47 @@ void Application::Run()
     FragmentShader.CompileShader(program.programId);
     ShaderErrorCheck(FragmentShader.m_id, "fragmentshader");
 
+    glLinkProgram(program.programId);
+
+
+
+    //--------------------Buffer Init-----------------------------------------------
     
+
+
+    VAO.Bind();
+
+    VBO.SetData(verticies);
+    glEnableVertexAttribArray(0);
+    glVertexAttribPointer(0,3,GL_FLOAT,GL_FALSE,0,0);
+
+    EBO.SetData(indicies);
+    VAO.UnBind();
     
+    //------------------------imgui init------------------------------------------------
+
+    gui.ImguiInit(window.m_window);
+}
+
+void Application::Run()
+{
     
     while(!window.IsWindowClose())
     {
+        glClearColor(0.1f, 0.1f, 0.12f, 1.0f);
+        glClear(GL_COLOR_BUFFER_BIT);
+
+        VAO.Bind();
         program.UseProgram();
+        glDrawElements(GL_TRIANGLES,3,GL_UNSIGNED_INT,0);
+        
+    //-----------------------imgui render calls-------------------------------------------
+
+        gui.CreateImGuiFrame();
+        gui.RenderWidgets();
+        
+        
         window.OnUpdate();
     }
+    gui.ImguiShutdown();
 }

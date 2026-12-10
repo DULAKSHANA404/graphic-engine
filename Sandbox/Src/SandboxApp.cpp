@@ -10,6 +10,7 @@ public:
 int main()
 {
     Sandbox* App = new Sandbox;
+    App->Start();
     App->Run();
     delete App;
 }
