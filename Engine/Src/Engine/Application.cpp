@@ -1,5 +1,6 @@
 #include "Application.h"
 #include "Renderer/Data/Vertex/Vertex.h"
+#include <glm/glm.hpp>
 
 
 void Application::Start()
@@ -45,11 +46,17 @@ void Application::Run()
     while(!window.IsWindowClose())
     {
         glClearColor(0.1f, 0.1f, 0.12f, 1.0f);
-        glClear(GL_COLOR_BUFFER_BIT);
+        glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
 
         VAO.Bind();
         program.UseProgram();
-        glDrawElements(GL_TRIANGLES,3,GL_UNSIGNED_INT,0);
+        program.SetFloat("size_of_traingle",gui.size);
+        program.SetVec3("color_of_tringle",gui.colors);
+
+        glm::mat4 fulltrasformmatrix = transform.FulltranformMatrix(gui.degris);
+
+        program.SetMat4("fulltrasformmatrix",fulltrasformmatrix);
+        glDrawElements(GL_TRIANGLES,36,GL_UNSIGNED_INT,0);
         
     //-----------------------imgui render calls-------------------------------------------
 
@@ -59,5 +66,7 @@ void Application::Run()
         
         window.OnUpdate();
     }
+
+    
     gui.ImguiShutdown();
 }

@@ -37,12 +37,32 @@ namespace Engine
         glAttachShader(program,m_id);
     }
 
+   
+
 
     //------------------------program-----------------------------------
 
     Program::Program() : programId(glCreateProgram()){}
     void Program::UseProgram() const {glUseProgram(programId); }
 
+    void Program::SetFloat(const GLchar* name,float &data) const
+    { 
+        glUniform1f(glGetUniformLocation(programId,name),data);
+    }
+
+    void Program::SetVec3(const GLchar* name, glm::vec3 & data) const
+    { 
+        glUniform3f(glGetUniformLocation(programId,name),data.x,data.y,data.z);
+    }
+
+     void Program::SetMat4(const GLchar* name, glm::mat4 & data) const
+    { 
+        glUniformMatrix4fv(glGetUniformLocation(programId,name),1,GL_FALSE,&data[0][0]);
+    }
+
+
+
+
     
-}
+} //namespace engine
 

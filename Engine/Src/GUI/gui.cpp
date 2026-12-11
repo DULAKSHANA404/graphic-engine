@@ -19,12 +19,14 @@ void GUI::CreateImGuiFrame() const
     ImGui::NewFrame();
 }
 
-void GUI::RenderWidgets() const
+void GUI::RenderWidgets() 
 {   ImGui::DockSpaceOverViewport(0,ImGui::GetMainViewport(),ImGuiDockNodeFlags_PassthruCentralNode);
 
     ImGui::Begin("control");
 
-    ImGui::Text("Hello wold");
+    ImGui::SliderFloat("size",&size,0.0f,2.0f);
+    ImGui::ColorEdit3("color",&colors.x,0);
+    ImGui::SliderFloat("rotate",&degris,0.0f,360.0f);
 
     ImGui::End();
 

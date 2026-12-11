@@ -3,10 +3,11 @@ add_library(Engine SHARED
     Src/Engine/Application.cpp
     Src/Engine/Renderer/Buffers.cpp
     Src/Engine/Renderer/Shaders.cpp
-    Src/GUI/gui.cpp)
+    Src/GUI/gui.cpp
+    Src/Engine/Scene/Transform.cpp)
 
 target_compile_definitions(Engine PRIVATE BUILD_DLL)
 
 target_include_directories(Engine PUBLIC Src)
 
-target_link_libraries(Engine PUBLIC glfw glad imgui)
+target_link_libraries(Engine PUBLIC glfw glad imgui glm)

@@ -5,6 +5,7 @@
 #include "Renderer/Shaders.h"
 #include "Renderer/Buffers.h"
 #include "../GUI/gui.h"
+#include "Scene/Transform.h"
 
 class DLL_API Application
 {
@@ -29,6 +30,8 @@ private:
     Engine::VAO VAO{};
 
     GUI gui;
+
+    Transform transform;
 
 
 };

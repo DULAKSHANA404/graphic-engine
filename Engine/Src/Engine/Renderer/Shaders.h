@@ -4,6 +4,7 @@
 #include <iostream>
 #include <fstream>
 #include <sstream>
+#include <glm/glm.hpp>
 
 inline void ShaderErrorCheck(GLuint shader,std::string shadername)
 {
@@ -57,6 +58,8 @@ namespace Engine{
         void SetShaderData(std::string shaderfilepath);
         void CompileShader(GLuint &program) const;
 
+        
+
     public:
         GLuint m_id = 0;
         ShaderType m_type;
@@ -72,6 +75,9 @@ namespace Engine{
     Program();
     void UseProgram() const;
 
+    void SetFloat(const GLchar* name,float &data) const;
+    void SetVec3(const GLchar* name ,glm::vec3 &data) const;
+    void SetMat4(const GLchar* name ,glm::mat4 &data) const;
     };
 
 

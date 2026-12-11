@@ -27,7 +27,7 @@ namespace Engine{
         void SetData(std::vector<T> &Data) const
         {
             bind();
-            const void* AddOfData  =           Data.data();
+            const void* AddOfData  = Data.data();
             size_t SizeOfData = Data.size()*sizeof(T);
 
             glBufferData(glType(),SizeOfData,AddOfData,GL_STATIC_DRAW);
