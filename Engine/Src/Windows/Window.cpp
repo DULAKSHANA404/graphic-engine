@@ -3,7 +3,7 @@
 Window::Window()
 {
     glfwInit();
-    m_window = glfwCreateWindow(800,600,"Grapic-Engine",0,0);
+    m_window = glfwCreateWindow(WindowsProperty::width,WindowsProperty::height,"Grapic-Engine",0,0);
     glfwMakeContextCurrent(m_window);
     gladLoadGL();
     glEnable(GL_DEPTH_TEST);

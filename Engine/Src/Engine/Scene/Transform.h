@@ -3,7 +3,7 @@
 class Transform
 {
 public:
-    Transform(){};
+    Transform(float width, float height);
     ~Transform(){};
 
     glm::mat4 FulltranformMatrix(float &degris);

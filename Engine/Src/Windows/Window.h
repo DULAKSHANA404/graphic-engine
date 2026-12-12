@@ -3,6 +3,12 @@
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 
+namespace WindowsProperty
+{
+    inline float width = 800.0f;
+    inline float height = 600.0f;
+}
+
 class Window
 {
 public:

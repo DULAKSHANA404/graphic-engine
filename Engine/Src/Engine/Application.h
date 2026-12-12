@@ -31,7 +31,7 @@ private:
 
     GUI gui;
 
-    Transform transform;
+    Transform transform{WindowsProperty::width,WindowsProperty::height};
 
 
 };
