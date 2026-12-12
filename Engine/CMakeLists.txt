@@ -3,6 +3,7 @@ add_library(Engine SHARED
     Src/Engine/Application.cpp
     Src/Engine/Renderer/Buffers.cpp
     Src/Engine/Renderer/Shaders.cpp
+    Src/Engine/Renderer/Light.cpp
     Src/GUI/gui.cpp
     Src/Engine/Scene/Transform.cpp)
 
