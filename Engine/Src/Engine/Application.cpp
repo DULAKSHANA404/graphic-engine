@@ -104,7 +104,7 @@ void Application::Run()
 
 
         gui.CreateImGuiFrame();
-        gui.RenderWidgets();
+        gui.RenderWidgets(light.lightposition);
 
         window.OnUpdate();
     }

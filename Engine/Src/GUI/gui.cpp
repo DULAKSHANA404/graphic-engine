@@ -19,7 +19,7 @@ void GUI::CreateImGuiFrame() const
     ImGui::NewFrame();
 }
 
-void GUI::RenderWidgets() 
+void GUI::RenderWidgets(glm::vec3 &lightposition) 
 {   ImGui::DockSpaceOverViewport(0,ImGui::GetMainViewport(),ImGuiDockNodeFlags_PassthruCentralNode);
 
     ImGui::Begin("control");
@@ -32,13 +32,18 @@ void GUI::RenderWidgets()
 
     if(ImGui::CollapsingHeader("Light",ImGuiTreeNodeFlags_DefaultOpen))
     {
-        
+        UpdateLight(lightposition);
     }
 
     ImGui::End();
 
     ImGui::Render();
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+}
+
+void GUI::UpdateLight(glm::vec3 &lightposition)
+{
+    ImGui::SliderFloat3("light",&lightposition.x,-10.0f,10.0f);
 }
 
 GUI::~GUI()
