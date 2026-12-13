@@ -3,9 +3,10 @@ add_library(Engine SHARED
     Src/Engine/Application.cpp
     Src/Engine/Renderer/Buffers.cpp
     Src/Engine/Renderer/Shaders.cpp
-    Src/Engine/Renderer/Light.cpp
+    Src/Engine/Scene/Light/Light.cpp
     Src/GUI/gui.cpp
-    Src/Engine/Scene/Transform.cpp)
+    Src/Engine/Scene/Camera/Camera.cpp
+    Src/Engine/Renderer/Mesh.cpp)
 
 target_compile_definitions(Engine PRIVATE BUILD_DLL)
 

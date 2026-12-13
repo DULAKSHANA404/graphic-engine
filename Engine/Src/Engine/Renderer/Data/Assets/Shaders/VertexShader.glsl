@@ -1,15 +1,18 @@
 #version 330 core
 
 layout(location=0) in vec3 pos;
+layout(location=1) in vec3 normals;
 
-uniform float size_of_traingle;
-uniform vec3 color_of_tringle;
 uniform mat4 fulltrasformmatrix;
+uniform mat4 model;              
 
-out vec3 color;
+out vec3 apos;       
+out vec3 anormals; 
 
 void main()
 {
-    gl_Position = fulltrasformmatrix* vec4(pos.x*size_of_traingle,pos.y*size_of_traingle,pos.z*size_of_traingle, 1.0);
-    color = color_of_tringle;
+    gl_Position = fulltrasformmatrix * vec4(pos, 1.0);
+
+    apos     = vec3(model * vec4(pos, 1.0));
+    anormals = mat3(transpose(inverse(model))) * normals;
 }

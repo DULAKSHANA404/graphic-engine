@@ -23,10 +23,17 @@ void GUI::RenderWidgets()
 {   ImGui::DockSpaceOverViewport(0,ImGui::GetMainViewport(),ImGuiDockNodeFlags_PassthruCentralNode);
 
     ImGui::Begin("control");
+    if(ImGui::CollapsingHeader("Cube",ImGuiTreeNodeFlags_DefaultOpen))
+    {
+        ImGui::SliderFloat("size",&size,0.0f,2.0f);
+        ImGui::ColorEdit3("color",&cubecolors.x,0);
+        ImGui::SliderFloat("rotate",&degris,0.0f,360.0f);
+    }
 
-    ImGui::SliderFloat("size",&size,0.0f,2.0f);
-    ImGui::ColorEdit3("color",&colors.x,0);
-    ImGui::SliderFloat("rotate",&degris,0.0f,360.0f);
+    if(ImGui::CollapsingHeader("Light",ImGuiTreeNodeFlags_DefaultOpen))
+    {
+        
+    }
 
     ImGui::End();
 
@@ -34,7 +41,7 @@ void GUI::RenderWidgets()
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 }
 
-void GUI::ImguiShutdown() const
+GUI::~GUI()
 {
     ImGui_ImplOpenGL3_Shutdown();
     ImGui_ImplGlfw_Shutdown();

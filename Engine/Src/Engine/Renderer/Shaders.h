@@ -57,6 +57,7 @@ namespace Engine{
     public:
         void SetShaderData(std::string shaderfilepath);
         void CompileShader(GLuint &program) const;
+        void ShaderShutdown();
 
         
 

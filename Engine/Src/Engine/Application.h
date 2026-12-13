@@ -3,9 +3,33 @@
 #include "../Core.h"
 #include "Windows/Window.h"
 #include "Renderer/Shaders.h"
-#include "Renderer/Buffers.h"
 #include "../GUI/gui.h"
-#include "Scene/Transform.h"
+#include "Scene/Light/Light.h"
+#include "Scene/Camera/Camera.h"
+#include "Renderer/Mesh.h"
+
+
+
+//===============================================================================
+//--------------------------variables--------------------------------------------
+//===============================================================================
+
+
+
+namespace
+{
+    constexpr float nearPlane  =     0.1f;
+    constexpr float  farPlane  = 10000.0f;
+    
+    const std::string   VertexShaderPath  =   "Assets/Shaders/VertexShader.glsl";
+    const std::string FragmentShaderPath  = "Assets/Shaders/FragmentShader.glsl";
+}
+
+
+//===============================================================================
+//--------------------------Application--------------------------------------------
+//===============================================================================
+
 
 class DLL_API Application
 {
@@ -13,25 +37,28 @@ public:
     Application(){};
     virtual ~Application(){};
 
-    void Run();
+    void   Run();
     void Start();
-    
+
+private:
+    void InitShaders();
+    void  InitMeshes();
+    void     InitGUI();
+
 private:
     Window window;
-    
 
     Engine::Program program;
-    Engine::Shader VertexShader{ShaderType::vertexshader};
-    Engine::Shader FragmentShader{ShaderType::fragmentshader};
 
-    Engine::Buffer VBO{BufferType::vertex};
-    Engine::Buffer EBO{BufferType::Index};
+    Mesh  Cubemesh;
+    Mesh PlaneMesh;
 
-    Engine::VAO VAO{};
+    Engine::Shader   VertexShader    {ShaderType::vertexshader};
+    Engine::Shader FragmentShader  {ShaderType::fragmentshader};
 
     GUI gui;
 
-    Transform transform{WindowsProperty::width,WindowsProperty::height};
+    Light light;
 
-
+    Camera camera;
 };

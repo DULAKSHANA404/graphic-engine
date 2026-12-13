@@ -33,6 +33,8 @@ namespace Engine{
             glBufferData(glType(),SizeOfData,AddOfData,GL_STATIC_DRAW);
         }
 
+        void BuffersShutDown();
+
     private:
         BufferType m_type;
         GLuint       m_id = 0;
@@ -42,12 +44,13 @@ namespace Engine{
     class VAO
     {
     private:
-        GLuint m_VAO;
+        GLuint m_VAO = 0;
 
     public:
         VAO();
         void Bind() const;
         void UnBind() const;
+        void VAOShutDown();
     };
 
 

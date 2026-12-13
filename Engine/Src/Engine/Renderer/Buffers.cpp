@@ -11,6 +11,7 @@ namespace Engine{
 
     void Buffer::bind() const { glBindBuffer(glType(),m_id); }
 
+
     Buffer::~Buffer()
     {
         if(m_id!=0)
@@ -18,7 +19,6 @@ namespace Engine{
             glDeleteBuffers(1,&m_id);
             m_id = 0;
         }
-    
     }
 
     VAO::VAO()
@@ -27,6 +27,14 @@ namespace Engine{
     }
 
     void VAO::Bind() const {glBindVertexArray(m_VAO);}
-    void VAO::UnBind() const {glBindVertexArray(0);}    
+    void VAO::UnBind() const {glBindVertexArray(0);} 
+    void VAO::VAOShutDown() 
+    {
+        if(m_VAO!=0)
+        {
+            glDeleteVertexArrays(1,&m_VAO);
+            m_VAO = 0;
+        }
+    }   
 
 }  //namespace Engine

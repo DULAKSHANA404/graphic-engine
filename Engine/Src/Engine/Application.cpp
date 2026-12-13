@@ -1,72 +1,111 @@
 #include "Application.h"
 #include "Renderer/Data/Vertex/Vertex.h"
 #include <glm/glm.hpp>
+#include <glm/gtc/matrix_transform.hpp>
 
-
-void Application::Start()
+void Application::InitShaders()
 {
-
-    //-------------------shader init-------------------------------------------------
-
-    
-
-    VertexShader.SetShaderData("Assets/Shaders/VertexShader.glsl");
+    VertexShader.SetShaderData(VertexShaderPath);
     VertexShader.CompileShader(program.programId);
     ShaderErrorCheck(VertexShader.m_id, "Vertexshader");
 
-    FragmentShader.SetShaderData("Assets/Shaders/FragmentShader.glsl");
+    FragmentShader.SetShaderData(FragmentShaderPath);
     FragmentShader.CompileShader(program.programId);
     ShaderErrorCheck(FragmentShader.m_id, "fragmentshader");
 
     glLinkProgram(program.programId);
+}
 
+void Application::InitMeshes()
+{
+    //-------------------------cube--------------------------------------
 
+    Cubemesh.InitMesh(verticies,indicies);
+    //--------------------------plane----------------------------------
 
-    //--------------------Buffer Init-----------------------------------------------
-    
+    PlaneMesh.InitMesh(floorVertices,floorIndices);
+}
 
-
-    VAO.Bind();
-
-    VBO.SetData(verticies);
-    glEnableVertexAttribArray(0);
-    glVertexAttribPointer(0,3,GL_FLOAT,GL_FALSE,0,0);
-
-    EBO.SetData(indicies);
-    VAO.UnBind();
-    
-    //------------------------imgui init------------------------------------------------
-
+void Application::InitGUI() 
+{ 
     gui.ImguiInit(window.m_window);
+}
+
+void Application::Start()
+{
+    //-------------------shader init----------------------------------------------
+    InitShaders();
+    //-------------------Buffer Init----------------------------------------------
+    InitMeshes();
+    //--------------------imgui init----------------------------------------------
+    InitGUI();
 }
 
 void Application::Run()
 {
-    
+
     while(!window.IsWindowClose())
     {
-        glClearColor(0.1f, 0.1f, 0.12f, 1.0f);
-        glClear(GL_COLOR_BUFFER_BIT|GL_DEPTH_BUFFER_BIT);
+        window.ClearBufferBIT();
 
-        VAO.Bind();
+        window.SetWindowsProperty(WindowsProperty::width,WindowsProperty::height);
+        float aspect = static_cast<float>(WindowsProperty::width) /static_cast<float>(WindowsProperty::height);
+        glm::mat4 m_projectionMatrix = glm::perspective(glm::radians(45.0f), aspect, nearPlane,farPlane);
+
+
+        glm::mat4 m_worldtoviewmetrix = camera.GetWorldToViewMatrix();
+        glm::mat4 viewProjection = m_projectionMatrix * m_worldtoviewmetrix;
+
         program.UseProgram();
-        program.SetFloat("size_of_traingle",gui.size);
-        program.SetVec3("color_of_tringle",gui.colors);
 
-        glm::mat4 fulltrasformmatrix = transform.FulltranformMatrix(gui.degris);
+        program.SetVec3("lightposition", light.lightposition);
+        program.SetVec3("ambiantlight",  light.AmbiantLight);
 
-        program.SetMat4("fulltrasformmatrix",fulltrasformmatrix);
-        glDrawElements(GL_TRIANGLES,36,GL_UNSIGNED_INT,0);
-        
-    //-----------------------imgui render calls-------------------------------------------
+
+
+        //----------------------------cube----------------------------------------
+
+
+        glm::mat4 cubeModel =
+            glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -5.0f)) *
+            glm::rotate(glm::mat4(1.0f), glm::radians(gui.degris), glm::vec3(0.0f, 1.0f, 0.0f)) *
+            glm::scale(glm::mat4(1.0f), glm::vec3(gui.size));  
+        glm::mat4 cubeMVP = viewProjection * cubeModel;
+
+        Cubemesh.m_VAO.Bind();
+        program.SetVec3("color_of_tringle", gui.cubecolors);
+        program.SetMat4("model", cubeModel);
+        program.SetMat4("fulltrasformmatrix", cubeMVP);
+        Cubemesh.DrawMesh(sizeof(indicies));
+        Cubemesh.m_VAO.UnBind();
+
+
+
+
+        //----------------------------plane (floor)-------------------------------
+
+
+
+
+        glm::mat4 floorModel = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, -1.0f, -5.0f));
+        glm::mat4 floorMVP = viewProjection * floorModel;
+
+        PlaneMesh.m_VAO.Bind();
+        program.SetVec3("color_of_tringle",gui.planecolor);
+        program.SetMat4("model", floorModel);
+        program.SetMat4("fulltrasformmatrix", floorMVP);
+        Cubemesh.DrawMesh(sizeof(floorIndices));
+        PlaneMesh.m_VAO.UnBind();
+
+
+
+        //-----------------------imgui render calls-------------------------------------------
+
+
 
         gui.CreateImGuiFrame();
         gui.RenderWidgets();
-        
-        
+
         window.OnUpdate();
     }
-
-    
-    gui.ImguiShutdown();
 }

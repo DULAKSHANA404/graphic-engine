@@ -5,7 +5,7 @@
 
 namespace WindowsProperty
 {
-    inline float width = 800.0f;
+    inline float width = 900.0f;
     inline float height = 600.0f;
 }
 
@@ -16,8 +16,10 @@ public:
 
 public:
     Window();
-    ~Window(){};
+    ~Window();
     
     bool IsWindowClose();
-    void      OnUpdate();
+    void      OnUpdate() const;
+    void SetWindowsProperty(float &width , float &height);
+    void ClearBufferBIT() const;
 };
