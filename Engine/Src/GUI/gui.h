@@ -22,6 +22,7 @@ public:
     glm::vec3 cubecolors = {1.0f,0.0f,1.0f};
     glm::vec3 planecolor = {0.4f,0.4f,0.4f};
     glm::vec3 lightPos = {1.0f,1.0f,1.0f};
+    glm::vec3 lightcubecolor = {1.0f,0.0f,1.0f};
     float degris = 1.0f;
 
 };

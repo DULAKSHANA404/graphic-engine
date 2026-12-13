@@ -94,10 +94,23 @@ void Application::Run()
         program.SetVec3("color_of_tringle",gui.planecolor);
         program.SetMat4("model", floorModel);
         program.SetMat4("fulltrasformmatrix", floorMVP);
-        Cubemesh.DrawMesh(sizeof(floorIndices));
+        PlaneMesh.DrawMesh(sizeof(floorIndices));
         PlaneMesh.m_VAO.UnBind();
 
+        //light cube
 
+        glm::mat4 lightcubeModel =
+            glm::translate(glm::mat4(1.0f), light.lightposition) *
+            glm::rotate(glm::mat4(1.0f), glm::radians(0.0f), glm::vec3(0.0f, 1.0f, 0.0f)) *
+            glm::scale(glm::mat4(1.0f), glm::vec3(0.1f,0.1f,0.1f));  
+        glm::mat4 lightcubeMVP = viewProjection * lightcubeModel;
+
+        Cubemesh.m_VAO.Bind();
+        program.SetVec3("color_of_tringle", gui.lightcubecolor);
+        program.SetMat4("model", lightcubeModel);
+        program.SetMat4("fulltrasformmatrix", lightcubeMVP);
+        Cubemesh.DrawMesh(sizeof(indicies));
+        Cubemesh.m_VAO.UnBind();
 
         //-----------------------imgui render calls-------------------------------------------
 
