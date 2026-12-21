@@ -1,3 +1,20 @@
 [submodule "dependencies/imgui"]
 	path = dependencies/imgui
 	url = https://github.com/ocornut/imgui.git
+
+[submodule "dependencies/glfw"]
+	path = dependencies/glfw
+	url = https://github.com/glfw/glfw.git
+
+[submodule "dependencies/assimp"]
+	path = dependencies/assimp
+	url = https://github.com/assimp/assimp.git
+
+[submodule "dependencies/assimp"]
+	path = dependencies/assimp
+	url = https://github.com/g-truc/glm.git
+
+[submodule "dependencies/assimp"]
+	path = dependencies/assimp
+	url = https://github.com/btzy/nativefiledialog-extended.git
+
