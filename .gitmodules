@@ -10,11 +10,10 @@
 	path = dependencies/assimp
 	url = https://github.com/assimp/assimp.git
 
-[submodule "dependencies/assimp"]
-	path = dependencies/assimp
+[submodule "dependencies/glm"]
+	path = dependencies/glm
 	url = https://github.com/g-truc/glm.git
 
-[submodule "dependencies/assimp"]
-	path = dependencies/assimp
+[submodule "dependencies/nativefiledialog-extended"]
+	path = dependencies/nativefiledialog-extended
 	url = https://github.com/btzy/nativefiledialog-extended.git
-
