@@ -30,9 +30,9 @@ void GUI::RenderWidgets(glm::vec3 &lightposition)
     ImGui::Begin("control");
     if(ImGui::CollapsingHeader("object",ImGuiTreeNodeFlags_DefaultOpen))
     {
-        ImGui::SliderFloat("size",&size,0.0f,2.0f);
-        ImGui::ColorEdit3("color",&cubecolors.x,0);
-        ImGui::SliderFloat("rotate",&degris,0.0f,360.0f);
+        ImGui::SliderFloat("size",&scale,0.0f,2.0f);
+        ImGui::ColorEdit3("color",&objcolor.x,0);
+        ImGui::SliderFloat("rotate",&rotatedegris,0.0f,360.0f);
     }
 
     if(ImGui::CollapsingHeader("Light",ImGuiTreeNodeFlags_DefaultOpen))

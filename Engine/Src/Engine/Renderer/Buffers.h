@@ -51,7 +51,7 @@ namespace Engine{
         VAO();
         void Bind() const;
         void UnBind() const;
-        void VAOShutDown();
+        ~VAO();
 
     };
 

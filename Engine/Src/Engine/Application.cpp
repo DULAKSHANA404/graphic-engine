@@ -16,37 +16,66 @@ void Application::InitShaders()
     glLinkProgram(program.programId);
 }
 
+void Application::ClearScene()
+{
+    if(gui.m_clearok)
+        {
+            object.ClearBuffers();
+            vertex.Clear();
+            gui.m_clearok = false;
+            m_HasNewObject = false;
+        }
+}
+
 void Application::InitMeshes()
 {
-    //-------------------------cube--------------------------------------
+    //-------------------------object--------------------------------------
 
     if(gui.m_newfile == true)
     {
         vertex.GetFilepath(gui.m_filepath);
         object.InitMesh(vertex.MeshVerticies(),vertex.MeshIndicies());
         gui.m_newfile = false;
-        m_hasnewobject = true;
+        m_HasNewObject = true;
     }  
 }
 
 
 void Application::DrawMesh()
 {
-    if(m_hasnewobject)
+    if(m_HasNewObject)
     {
-        glm::mat4 cubeModel =
+
+
+        glm::mat4 objModel =
         glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -5.0f)) *
-        glm::rotate(glm::mat4(1.0f), glm::radians(gui.degris), glm::vec3(0.0f, 1.0f, 0.0f)) *
-        glm::scale(glm::mat4(1.0f), glm::vec3(gui.size));  
-        glm::mat4 cubeMVP = viewProjection * cubeModel;
+        glm::rotate(glm::mat4(1.0f), glm::radians(gui.rotatedegris), glm::vec3(0.0f, 1.0f, 0.0f)) *
+        glm::scale(glm::mat4(1.0f), glm::vec3(gui.scale));  
+        glm::mat4 objMVP = viewProjection * objModel;
 
         object.m_VAO.Bind();
-        program.SetVec3("color_of_tringle", gui.cubecolors);
-        program.SetMat4("model", cubeModel);
-        program.SetMat4("fulltrasformmatrix", cubeMVP);
+        program.SetVec3("color_of_tringle", gui.objcolor);
+        program.SetMat4("model", objModel);
+        program.SetMat4("fulltrasformmatrix", objMVP);
         object.DrawMesh(vertex.IndiciesCount());
         object.m_VAO.UnBind();
     }
+}
+
+void Application::DrawPlane()
+{
+    glm::mat4 floorModel = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, -1.0f, -5.0f));
+    glm::mat4 floorMVP = viewProjection * floorModel;
+
+    PlaneMesh.m_VAO.Bind();
+    gui.planecolor = {1.0f,1.0f,1.0f};
+    program.SetVec3("color_of_tringle",gui.planecolor);
+    program.SetMat4("model", floorModel);
+    program.SetMat4("fulltrasformmatrix", floorMVP);
+    PlaneMesh.DrawMesh(sizeof(floorIndices));
+    PlaneMesh.m_VAO.UnBind();
+
+
 }
 
 void Application::InitPlane()
@@ -68,7 +97,6 @@ void Application::Start()
     //--------------------imgui init----------------------------------------------
     InitGUI();
 }
-
 void Application::Run()
 {
 
@@ -79,13 +107,8 @@ void Application::Run()
             break;
         }
 
-        if(gui.m_clearok)
-        {
-            object.ClearBuffers();
-            vertex.Clear();
-            gui.m_clearok = false;
-            m_hasnewobject = false;
-        }
+        ClearScene();
+        
 
         window.ClearBufferBIT();
 
@@ -102,29 +125,17 @@ void Application::Run()
         program.SetVec3("lightposition", light.lightposition);
         program.SetVec3("ambiantlight",  light.AmbiantLight);
 
-
-
         //----------------------------obj----------------------------------------
 
         InitMeshes();
         DrawMesh();
-    
+
         //----------------------------plane (floor)-------------------------------
 
+        DrawPlane();
 
-
-
-        glm::mat4 floorModel = glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, -1.0f, -5.0f));
-        glm::mat4 floorMVP = viewProjection * floorModel;
-
-        PlaneMesh.m_VAO.Bind();
-        program.SetVec3("color_of_tringle",gui.planecolor);
-        program.SetMat4("model", floorModel);
-        program.SetMat4("fulltrasformmatrix", floorMVP);
-        PlaneMesh.DrawMesh(sizeof(floorIndices));
-        PlaneMesh.m_VAO.UnBind();
-
-        //-----------------------imgui render calls-------------------------------------------
+        
+        //----------------------imgui render calls-------------------------------------------
 
 
 

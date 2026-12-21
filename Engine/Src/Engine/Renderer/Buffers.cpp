@@ -34,13 +34,13 @@ namespace Engine{
 
     void VAO::Bind() const {glBindVertexArray(m_VAO);}
     void VAO::UnBind() const {glBindVertexArray(0);} 
-    void VAO::VAOShutDown() 
+    VAO::~VAO()
     {
         if(m_VAO!=0)
         {
             glDeleteVertexArrays(1,&m_VAO);
             m_VAO = 0;
         }
-    }   
+    }
 
 }  //namespace Engine
