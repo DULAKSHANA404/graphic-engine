@@ -4,6 +4,9 @@
 #include <backends/imgui_impl_opengl3.h>
 #include <backends/imgui_impl_glfw.h>
 #include <glm/glm.hpp>
+#include <nfd.h>
+#include <iostream>
+
 
 class GUI
 {
@@ -13,7 +16,10 @@ public:
     void CreateImGuiFrame() const;
     void RenderWidgets(glm::vec3 &lightposition);
     void UpdateLight(glm::vec3 &lightposition);
+    
 private:
+    void NavBar();
+    void Openfile();
 
 
 
@@ -24,5 +30,11 @@ public:
     glm::vec3 lightPos = {1.0f,1.0f,1.0f};
     glm::vec3 lightcubecolor = {1.0f,0.0f,1.0f};
     float degris = 1.0f;
+
+    std::string m_filepath;
+    bool m_newfile = false;
+    bool m_exitok = false;
+    bool m_clearok = false;
+private:
 
 };

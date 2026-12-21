@@ -8,8 +8,9 @@ class Mesh
 {
 public:
     Mesh(){};
-    void InitMesh(std::vector<float> &verticies , std::vector<unsigned int> indicies) const;
+    void InitMesh(std::vector<Obj> &verticies , std::vector<unsigned int> indicies) const;
     void DrawMesh(unsigned int IndiciesCount) const;
+    void ClearBuffers();
 
 public:
     Engine::Buffer m_VBO{BufferType::vertex};

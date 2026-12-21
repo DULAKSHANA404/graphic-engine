@@ -12,6 +12,10 @@ add_subdirectory(dependencies/glfw)
 
 add_subdirectory(dependencies/glm)
 
+add_subdirectory(dependencies/assimp)
+
+add_subdirectory(dependencies/nativefiledialog-extended)
+
 add_library(glad STATIC dependencies/glad/src/glad.c)
 target_include_directories(glad PUBLIC dependencies/glad/include)
 

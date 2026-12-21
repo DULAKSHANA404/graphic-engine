@@ -1,6 +1,7 @@
 #pragma once
 #include <glad/glad.h>
 #include <vector>
+#include "Data/Vertex/Vertex.h"
 
 enum class BufferType : GLenum
 {
@@ -33,7 +34,7 @@ namespace Engine{
             glBufferData(glType(),SizeOfData,AddOfData,GL_STATIC_DRAW);
         }
 
-        void BuffersShutDown();
+        void ClearBuffer();
 
     private:
         BufferType m_type;
@@ -51,6 +52,7 @@ namespace Engine{
         void Bind() const;
         void UnBind() const;
         void VAOShutDown();
+
     };
 
 

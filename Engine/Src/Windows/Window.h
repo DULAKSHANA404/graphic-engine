@@ -5,8 +5,8 @@
 
 namespace WindowsProperty
 {
-    inline float width = 900.0f;
-    inline float height = 600.0f;
+    inline float width = 1400.0f;
+    inline float height = 800.0f;
 }
 
 class Window

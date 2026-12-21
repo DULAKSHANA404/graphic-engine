@@ -7,6 +7,7 @@
 #include "Scene/Light/Light.h"
 #include "Scene/Camera/Camera.h"
 #include "Renderer/Mesh.h"
+#include "Renderer/Data/Vertex/Vertex.h"
 
 
 
@@ -43,15 +44,20 @@ public:
 private:
     void InitShaders();
     void  InitMeshes();
+    void   InitPlane();
     void     InitGUI();
+    void DrawMesh();
+    void ClearBuffers();
 
 private:
     Window window;
 
     Engine::Program program;
 
-    Mesh  Cubemesh;
+    Mesh  object;
     Mesh PlaneMesh;
+
+    Vertex vertex;
 
     Engine::Shader   VertexShader    {ShaderType::vertexshader};
     Engine::Shader FragmentShader  {ShaderType::fragmentshader};
@@ -61,4 +67,7 @@ private:
     Light light;
 
     Camera camera;
+private:
+    bool m_hasnewobject = false;
+    glm::mat4 viewProjection;
 };

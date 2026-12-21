@@ -11,6 +11,12 @@ namespace Engine{
 
     void Buffer::bind() const { glBindBuffer(glType(),m_id); }
 
+    void Buffer::ClearBuffer()
+    {
+        glBindBuffer(glType(),m_id);
+        glBufferData(glType(),0,nullptr,GL_STATIC_DRAW);
+    }
+
 
     Buffer::~Buffer()
     {

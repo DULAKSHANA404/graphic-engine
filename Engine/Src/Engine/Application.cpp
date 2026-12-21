@@ -1,5 +1,5 @@
 #include "Application.h"
-#include "Renderer/Data/Vertex/Vertex.h"
+
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 
@@ -20,9 +20,37 @@ void Application::InitMeshes()
 {
     //-------------------------cube--------------------------------------
 
-    Cubemesh.InitMesh(verticies,indicies);
-    //--------------------------plane----------------------------------
+    if(gui.m_newfile == true)
+    {
+        vertex.GetFilepath(gui.m_filepath);
+        object.InitMesh(vertex.MeshVerticies(),vertex.MeshIndicies());
+        gui.m_newfile = false;
+        m_hasnewobject = true;
+    }  
+}
 
+
+void Application::DrawMesh()
+{
+    if(m_hasnewobject)
+    {
+        glm::mat4 cubeModel =
+        glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -5.0f)) *
+        glm::rotate(glm::mat4(1.0f), glm::radians(gui.degris), glm::vec3(0.0f, 1.0f, 0.0f)) *
+        glm::scale(glm::mat4(1.0f), glm::vec3(gui.size));  
+        glm::mat4 cubeMVP = viewProjection * cubeModel;
+
+        object.m_VAO.Bind();
+        program.SetVec3("color_of_tringle", gui.cubecolors);
+        program.SetMat4("model", cubeModel);
+        program.SetMat4("fulltrasformmatrix", cubeMVP);
+        object.DrawMesh(vertex.IndiciesCount());
+        object.m_VAO.UnBind();
+    }
+}
+
+void Application::InitPlane()
+{
     PlaneMesh.InitMesh(floorVertices,floorIndices);
 }
 
@@ -36,7 +64,7 @@ void Application::Start()
     //-------------------shader init----------------------------------------------
     InitShaders();
     //-------------------Buffer Init----------------------------------------------
-    InitMeshes();
+    InitPlane();
     //--------------------imgui init----------------------------------------------
     InitGUI();
 }
@@ -46,6 +74,19 @@ void Application::Run()
 
     while(!window.IsWindowClose())
     {
+        if(gui.m_exitok)
+        {
+            break;
+        }
+
+        if(gui.m_clearok)
+        {
+            object.ClearBuffers();
+            vertex.Clear();
+            gui.m_clearok = false;
+            m_hasnewobject = false;
+        }
+
         window.ClearBufferBIT();
 
         window.SetWindowsProperty(WindowsProperty::width,WindowsProperty::height);
@@ -54,7 +95,7 @@ void Application::Run()
 
 
         glm::mat4 m_worldtoviewmetrix = camera.GetWorldToViewMatrix();
-        glm::mat4 viewProjection = m_projectionMatrix * m_worldtoviewmetrix;
+        viewProjection = m_projectionMatrix * m_worldtoviewmetrix;
 
         program.UseProgram();
 
@@ -63,25 +104,11 @@ void Application::Run()
 
 
 
-        //----------------------------cube----------------------------------------
+        //----------------------------obj----------------------------------------
 
-
-        glm::mat4 cubeModel =
-            glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -5.0f)) *
-            glm::rotate(glm::mat4(1.0f), glm::radians(gui.degris), glm::vec3(0.0f, 1.0f, 0.0f)) *
-            glm::scale(glm::mat4(1.0f), glm::vec3(gui.size));  
-        glm::mat4 cubeMVP = viewProjection * cubeModel;
-
-        Cubemesh.m_VAO.Bind();
-        program.SetVec3("color_of_tringle", gui.cubecolors);
-        program.SetMat4("model", cubeModel);
-        program.SetMat4("fulltrasformmatrix", cubeMVP);
-        Cubemesh.DrawMesh(sizeof(indicies));
-        Cubemesh.m_VAO.UnBind();
-
-
-
-
+        InitMeshes();
+        DrawMesh();
+    
         //----------------------------plane (floor)-------------------------------
 
 
@@ -96,21 +123,6 @@ void Application::Run()
         program.SetMat4("fulltrasformmatrix", floorMVP);
         PlaneMesh.DrawMesh(sizeof(floorIndices));
         PlaneMesh.m_VAO.UnBind();
-
-        //light cube
-
-        glm::mat4 lightcubeModel =
-            glm::translate(glm::mat4(1.0f), light.lightposition) *
-            glm::rotate(glm::mat4(1.0f), glm::radians(0.0f), glm::vec3(0.0f, 1.0f, 0.0f)) *
-            glm::scale(glm::mat4(1.0f), glm::vec3(0.1f,0.1f,0.1f));  
-        glm::mat4 lightcubeMVP = viewProjection * lightcubeModel;
-
-        Cubemesh.m_VAO.Bind();
-        program.SetVec3("color_of_tringle", gui.lightcubecolor);
-        program.SetMat4("model", lightcubeModel);
-        program.SetMat4("fulltrasformmatrix", lightcubeMVP);
-        Cubemesh.DrawMesh(sizeof(indicies));
-        Cubemesh.m_VAO.UnBind();
 
         //-----------------------imgui render calls-------------------------------------------
 
