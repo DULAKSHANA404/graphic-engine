@@ -3,6 +3,8 @@
 #include <glm/glm.hpp>
 #include <glm/gtc/matrix_transform.hpp>
 
+
+
 void Application::InitShaders()
 {
     VertexShader.SetShaderData(VertexShaderPath);
@@ -123,7 +125,8 @@ void Application::Run()
         program.UseProgram();
 
         program.SetVec3("lightposition", light.lightposition);
-        program.SetVec3("ambiantlight",  light.AmbiantLight);
+        program.SetVec3("lightcolor",light.lightcolor);
+        program.SetVec3("campos",camera.position);
 
         //----------------------------obj----------------------------------------
 

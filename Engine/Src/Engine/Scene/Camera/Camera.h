@@ -10,7 +10,7 @@ public:
     Camera();
     glm::mat4 GetWorldToViewMatrix();
 
-private:
+public:
     glm::vec3 position;
     glm::vec3 viewdir;
     glm::vec3 up;

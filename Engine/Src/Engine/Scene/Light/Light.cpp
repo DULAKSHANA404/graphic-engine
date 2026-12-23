@@ -1,6 +1,6 @@
 #include "Light.h"
 
 Light::Light()
-    :AmbiantLight(glm::vec3(0.02f,0.02f,0.02f)),
-    lightposition(glm::vec3(3.0f, 5.0f, 0.0f)){}
+    :lightcolor(1.0f,1.0f,1.0f),
+    lightposition(3.0f, 5.0f, 0.0f){}
 

@@ -10,8 +10,8 @@ public:
 
 
 public:
-    glm::vec3 AmbiantLight;
     glm::vec3 lightposition;
+    glm::vec3 lightcolor; 
 
 
 };
