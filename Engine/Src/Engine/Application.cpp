@@ -73,10 +73,7 @@ void Application::DrawMesh()
             
 
             obj.mesh.DrawMesh(obj.indexCount);
-<<<<<<< HEAD
-=======
             vertex.Clear();
->>>>>>> 971ef6c (final-i-guess)
             obj.mesh.m_VAO.UnBind();
         }
     }
