@@ -1,7 +1,7 @@
 #include "Mesh.h"
 #include "Data/Vertex/Vertex.h"
 
-void Mesh::InitMesh(std::vector<Obj> &verticies , std::vector<unsigned int> indicies) const
+void Mesh::InitMesh(std::vector<Obj> &verticies , std::vector<unsigned int> indicies)
 {
     m_VAO.Bind();
 

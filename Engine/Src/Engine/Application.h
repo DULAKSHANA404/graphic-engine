@@ -56,7 +56,6 @@ private:
 
     Engine::Program program;
 
-    Mesh  object;
     Mesh PlaneMesh;
 
     Vertex vertex;
@@ -71,4 +70,6 @@ private:
 private:
     bool m_HasNewObject = false;
     glm::mat4 viewProjection;
+    unsigned int nextobjectid =1;
+    std::vector<SceneObject> m_OBJECTs;
 };

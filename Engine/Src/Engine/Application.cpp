@@ -20,47 +20,61 @@ void Application::InitShaders()
 
 void Application::ClearScene()
 {
-    if(gui.m_clearok)
-        {
-            object.ClearBuffers();
-            vertex.Clear();
-            gui.m_clearok = false;
-            m_HasNewObject = false;
-        }
+    if (gui.m_clearok)
+    {
+        vertex.Clear();
+        m_OBJECTs.clear();
+        nextobjectid = 1;
+        gui.m_clearok = false;
+        m_HasNewObject = false;
+    }
 }
 
 void Application::InitMeshes()
 {
     //-------------------------object--------------------------------------
 
-    if(gui.m_newfile == true)
+    if (gui.m_newfile == true)
     {
         vertex.GetFilepath(gui.m_filepath);
-        object.InitMesh(vertex.MeshVerticies(),vertex.MeshIndicies());
+
+        auto verts = vertex.MeshVerticies();
+        auto inds  = vertex.MeshIndicies();
+
+        SceneObject obj;
+        obj.id = nextobjectid++;
+        obj.name = "mesh #" + std::to_string(obj.id);
+        obj.mesh.InitMesh(verts, inds);
+        obj.indexCount = static_cast<unsigned int>(inds.size());
+
+        m_OBJECTs.push_back(std::move(obj));
+
         gui.m_newfile = false;
         m_HasNewObject = true;
-    }  
+    } 
 }
 
 
 void Application::DrawMesh()
 {
-    if(m_HasNewObject)
+     if (m_HasNewObject)
     {
+        for (auto& obj : m_OBJECTs)
+        {
+            glm::mat4 objModel = obj.GetModelMatrix();
 
+            obj.mesh.m_VAO.Bind();
+            program.SetMat4("model", objModel);
 
-        glm::mat4 objModel =
-        glm::translate(glm::mat4(1.0f), glm::vec3(0.0f, 0.0f, -5.0f)) *
-        glm::rotate(glm::mat4(1.0f), glm::radians(gui.rotatedegris), glm::vec3(0.0f, 1.0f, 0.0f)) *
-        glm::scale(glm::mat4(1.0f), glm::vec3(gui.scale));  
-        glm::mat4 objMVP = viewProjection * objModel;
+            
+            glm::mat4 objMVP = viewProjection * objModel;
+            program.SetVec3("color_of_tringle", obj.color);
+            program.SetMat4("fulltrasformmatrix", objMVP);
+            
 
-        object.m_VAO.Bind();
-        program.SetVec3("color_of_tringle", gui.objcolor);
-        program.SetMat4("model", objModel);
-        program.SetMat4("fulltrasformmatrix", objMVP);
-        object.DrawMesh(vertex.IndiciesCount());
-        object.m_VAO.UnBind();
+            obj.mesh.DrawMesh(obj.indexCount);
+            obj.mesh.m_VAO.UnBind();
+        }
     }
 }
 
@@ -143,7 +157,7 @@ void Application::Run()
 
 
         gui.CreateImGuiFrame();
-        gui.RenderWidgets(light.lightposition);
+        gui.RenderWidgets(light.lightposition,m_OBJECTs);
 
         window.OnUpdate();
     }

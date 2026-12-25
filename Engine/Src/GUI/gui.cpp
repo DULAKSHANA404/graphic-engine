@@ -1,5 +1,7 @@
 #include "gui.h"
 
+#include <iostream>
+
 void GUI::ImguiInit(GLFWwindow* m_window)
 {
     IMGUI_CHECKVERSION();
@@ -21,34 +23,89 @@ void GUI::CreateImGuiFrame() const
     ImGui::NewFrame();
 }
 
-void GUI::RenderWidgets(glm::vec3 &lightposition) 
+void GUI::RenderWidgets(glm::vec3 &lightposition,std::vector<SceneObject>& objects) 
 {   ImGui::DockSpaceOverViewport(0,ImGui::GetMainViewport(),ImGuiDockNodeFlags_PassthruCentralNode);
 
     //nav bar
     NavBar();
 
-    ImGui::Begin("control");
-    if(ImGui::CollapsingHeader("object",ImGuiTreeNodeFlags_DefaultOpen))
-    {
-        ImGui::SliderFloat("size",&scale,0.0f,2.0f);
-        ImGui::ColorEdit3("color",&objcolor.x,0);
-        ImGui::SliderFloat("rotate",&rotatedegris,0.0f,360.0f);
-    }
+    //============obj controls===================
 
-    if(ImGui::CollapsingHeader("Light",ImGuiTreeNodeFlags_DefaultOpen))
-    {
-        UpdateLight(lightposition);
-    }
+    ImGui::Begin("control");
+
+    RenderOBJWindows(objects);
 
     ImGui::End();
+
+    //===============================================
+
+    //=============light controls=========================
+    
+    ImGui::Begin("Light");
+
+    UpdateLight(lightposition);
+    
+    ImGui::End();
+
+    //================================================
 
     ImGui::Render();
     ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 }
 
+//====================main================================
+
+void GUI::RenderOBJWindows(std::vector<SceneObject>& objects)
+{
+    
+    for(auto& obj : objects)
+    {
+        ImGui::PushID(obj.id);
+        std::string title = obj.name +"##obj_"+std::to_string(obj.id);
+        if(ImGui::CollapsingHeader(title.c_str(),ImGuiTreeNodeFlags_DefaultOpen))
+        {
+            //===========for size===================
+
+            ImGui::SliderFloat("size",&obj.scale,0.0f,2.0f);
+
+            //===========for color=================
+
+            ImGui::ColorEdit3("color",&obj.color.x,0); 
+
+            //============for rotate===============
+
+            ImGui::Text("For Positioning");
+
+            ImGui::RadioButton("x",&obj.activeRotAxis,0);ImGui::SameLine();
+            ImGui::RadioButton("y",&obj.activeRotAxis,1);ImGui::SameLine();
+            ImGui::RadioButton("z",&obj.activeRotAxis,2);
+
+            (obj.activeRotAxis==0) ? Rotate(obj.rotAngles.x) : obj.activeRotAxis==1 ? Rotate(obj.rotAngles.y) : (obj.activeRotAxis==2) ? Rotate(obj.rotAngles.z) : Rotate(obj.rotAngles.y);
+            
+
+            //================for position============
+
+            ObjectRePos(obj.position);
+        }
+        ImGui::PopID();
+    }
+}
+
+void GUI::Rotate(float &rotdegris)
+{
+    ImGui::SliderFloat("Rotate",&rotdegris,0.0f,360.0f);
+}
 void GUI::UpdateLight(glm::vec3 &lightposition)
 {
-    ImGui::SliderFloat3("light",&lightposition.x,-5.0f,5.0f);
+    if(ImGui::CollapsingHeader("Light",ImGuiTreeNodeFlags_DefaultOpen))
+    {
+        ImGui::SliderFloat3("light",&lightposition.x,-10.0f,10.0f);
+    }
+}
+
+void GUI::ObjectRePos(glm::vec3 &ObjPos)
+{
+    ImGui::SliderFloat3("Position",&ObjPos.x,-10.0,10.0);
 }
 
 void GUI::NavBar()
@@ -85,7 +142,7 @@ void GUI::Openfile()
     
     nfdu8char_t* outPath = nullptr;
     nfdu8filteritem_t filters[1] = {
-        { "Source Code", "obj" }
+        { "Source Code", "fbx,obj"}
 
     };
 

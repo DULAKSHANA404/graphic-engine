@@ -16,6 +16,7 @@ namespace Engine{
     public:
         Buffer(BufferType type);
         ~Buffer();
+        Buffer(Buffer&& other):m_id(other.m_id),m_type(other.m_type){other.m_id=0;}
 
 
     private:
@@ -52,6 +53,7 @@ namespace Engine{
         void Bind() const;
         void UnBind() const;
         ~VAO();
+        VAO(VAO&& other):m_VAO(other.m_VAO){other.m_VAO=0;}
 
     };
 
